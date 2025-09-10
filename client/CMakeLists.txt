@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # 自动处理MOC UIC RCC
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOCC ON)
-
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra") # 开启编译警告
 
 # 查找qt包
 find_package(Qt6 COMPONENTS Quick Qml Network REQUIRED)
