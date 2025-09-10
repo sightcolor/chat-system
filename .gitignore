@@ -1,0 +1,63 @@
+# C++ and CMake build artifacts
+################################
+# The typical out-of-source build directory
+build/
+
+# Other possible build directory names
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+
+# Executables, libraries, and object files
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.a
+*.o
+*.obj
+
+# IDE and editor specific files
+################################
+# VSCode
+.vscode/
+# Note: You might want to keep launch.json and tasks.json under version control.
+# If so, uncomment the following lines:
+# !.vscode/tasks.json
+# !.vscode/launch.json
+# !.vscode/settings.json
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+
+# Operating System generated files
+################################
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Other
+################################
+*.log
+*~
+*.swp
