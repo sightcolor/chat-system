@@ -74,7 +74,7 @@ void ChatClient::onDisconnected() {
 void ChatClient::onReadyRead() {
     // 读取 socket 缓冲区中的所有数据
     QByteArray data = m_socket->readAll();
-    // 将字节数组转换为 QString（假设服务器发送的是UTF-8编码）
+    // 将字节数组转换为 QString
     QString message = QString::fromUtf8(data);
 
     // 将新消息添加到消息列表中
@@ -86,11 +86,11 @@ void ChatClient::onReadyRead() {
 void ChatClient::onError(QAbstractSocket::SocketError socketError)
 {
     if (m_connecting) {
-        m_connecting = false; // 【修改】连接出错，结束“连接中”状态
-        emit connectingChanged(); // 【修改】发出信号
+        m_connecting = false; 
+        emit connectingChanged(); 
     }
     // 在消息列表中显示错误信息
-    Q_UNUSED(socketError); // <--- 使用 Q_UNUSED 宏告诉编译器我们有意不使用这个参数
+    Q_UNUSED(socketError); 
     m_messages.append("错误: " + m_socket->errorString());
     emit messageModelChanged();
 }
