@@ -1,0 +1,6 @@
+<!-- 告诉 Qt 编译器哪些 QML 文件需要被打包到最终的可执行文件中 -->
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/">
+    <file>qml/main.qml</file>
+</qresource>
+</RCC>

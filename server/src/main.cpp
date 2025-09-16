@@ -3,7 +3,7 @@
 #include <vector>
 #include <map>
 #include <mutex>
-
+#include <sstream>
 // Linux/POSIX 系统调用头文件
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -205,9 +205,13 @@ bool set_non_blocking(int fd) {
 // 函数：处理业务逻辑（此函数在工作线程中执行）
 // 目前实现一个简单的聊天广播功能
 void process_request(int client_fd, const std::string& data) {
-    std::cout << "工作线程 " << std::this_thread::get_id() 
+    // 使用 std::hash 将 thread::id 转换为一个整数
+    auto thread_id_hash = std::hash<std::thread::id>{}(std::this_thread::get_id());
+
+    std::cout << "工作线程 " << thread_id_hash // 直接打印这个整数
               << " 正在处理来自 fd=" << client_fd 
               << " 的请求。" << std::endl;
+
 
     // TODO: 在这里解析自定义协议头，判断是聊天还是文件
     // 示例：将收到的消息广播给所有其他客户端
